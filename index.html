@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inventario | Sistema Comercial</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">IC</div>
+          <div>
+            <p class="brand-kicker">Sistema local</p>
+            <h1>Inventario Central</h1>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span>Inicio</span>
+          </button>
+          <button class="nav-item active">
+            <span class="nav-icon">📦</span>
+            <span>Inventario</span>
+          </button>
+          <button class="nav-item">
+            <span class="nav-icon">🧾</span>
+            <span>Ventas</span>
+          </button>
+          <button class="nav-item">
+            <span class="nav-icon">👥</span>
+            <span>Clientes</span>
+          </button>
+          <button class="nav-item">
+            <span class="nav-icon">📊</span>
+            <span>Reportes</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-shortcuts">
+          <button class="shortcut">Nuevo producto</button>
+          <button class="shortcut">Ajuste rápido</button>
+          <button class="shortcut alert">Stock crítico</button>
+        </div>
+
+        <div class="sidebar-footer">
+          <p>Versión académica 1.0</p>
+          <div class="user-chip">
+            <span class="avatar">MA</span>
+            <div>
+              <strong>María Acosta</strong>
+              <span>Administración</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <label class="searchbar" for="busqueda">
+            <span>🔎</span>
+            <input
+              id="busqueda"
+              type="search"
+              placeholder="Buscar por nombre, código o categoría"
+            />
+          </label>
+
+          <div class="topbar-actions">
+            <button class="topbar-btn">＋</button>
+            <button class="topbar-btn">🔔</button>
+            <button class="topbar-btn">⚙</button>
+            <div class="topbar-user">MA</div>
+          </div>
+        </header>
+
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Módulo principal</p>
+            <h2>Inventario</h2>
+            <p>
+              Controla existencias, costos, alertas y movimientos sin depender
+              de conexión permanente. Los cambios se gestionan de forma local
+              para negocios pequeños y medianos.
+            </p>
+          </div>
+
+          <div class="hero-card">
+            <p>Resumen del día</p>
+            <strong id="fechaActual">21/03/2026</strong>
+            <span id="horaActual">09:19 a. m.</span>
+            <small>Última sincronización local completada</small>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card highlight">
+            <span class="stat-icon">📦</span>
+            <div>
+              <p>Total de referencias</p>
+              <strong id="totalProductos">0</strong>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">⚠</span>
+            <div>
+              <p>Stock bajo</p>
+              <strong id="stockBajo">0</strong>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">💰</span>
+            <div>
+              <p>Valor del inventario</p>
+              <strong id="valorInventario">$0</strong>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">🏪</span>
+            <div>
+              <p>Bodega principal</p>
+              <strong>Operativa</strong>
+            </div>
+          </article>
+        </section>
+
+        <section class="workspace">
+          <div class="panel filters-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Consulta rápida</p>
+                <h3>Filtros de inventario</h3>
+              </div>
+              <button class="ghost-btn" id="limpiarFiltros">Limpiar</button>
+            </div>
+
+            <div class="filters-grid">
+              <label class="field">
+                <span>Categoría</span>
+                <select id="filtroCategoria">
+                  <option value="todos">Todas</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Estado</span>
+                <select id="filtroEstado">
+                  <option value="todos">Todos</option>
+                  <option value="ok">Disponible</option>
+                  <option value="bajo">Stock bajo</option>
+                  <option value="agotado">Agotado</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Ubicación</span>
+                <select id="filtroUbicacion">
+                  <option value="todos">Todas</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Texto</span>
+                <input
+                  id="filtroTexto"
+                  type="text"
+                  placeholder="Ejemplo: arroz, B-102, limpieza"
+                />
+              </label>
+            </div>
+          </div>
+
+          <aside class="panel side-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Atención</p>
+                <h3>Alertas locales</h3>
+              </div>
+            </div>
+
+            <ul class="alerts-list" id="listaAlertas"></ul>
+
+            <div class="offline-card">
+              <p>Modo de operación</p>
+              <strong>Listo para trabajar sin internet</strong>
+              <span>
+                Los datos recientes quedan disponibles en el equipo para
+                consulta y actualización básica.
+              </span>
+            </div>
+          </aside>
+        </section>
+
+        <section class="panel table-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Existencias registradas</p>
+              <h3>Productos en inventario</h3>
+            </div>
+            <button class="primary-btn" id="nuevoProducto">
+              Registrar producto
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Código</th>
+                  <th>Categoría</th>
+                  <th>Ubicación</th>
+                  <th>Stock</th>
+                  <th>Costo unitario</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="tablaInventario"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
